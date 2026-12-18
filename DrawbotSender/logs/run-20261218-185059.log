@@ -1,0 +1,84 @@
+    0.000 START 2026-12-18 18:50:59 | python 3.15.3 | Windows-11-10.0.26300-SP0
+    0.000 pyserial 3.5
+    0.000 CONFIG {"accel_draw_mm_s2": 100.0, "accel_travel_mm_s2": 100.0, "arc_tolerance_mm": 0.02, "button_poll_s": 0.5, "corner_deviation_mm": 0.05, "debug_log": true, "draw_speed_mm_s": 20.0, "log_dir": "logs", "max_speed_mm_s": 88.0, "min_travel_mm": 0.25, "offset_x_mm": 0.0, "offset_y_mm": 0.0, "origin": "bottom-left", "pace_lead_ms": 15, "page_h_mm": 297.0, "page_w_mm": 420.0, "pen_down_delay_ms": 0, "pen_down_pct": 65, "pen_mode": "z", "pen_up_delay_ms": 0, "pen_up_pct": 30, "port": null, "reconnect_s": 20, "return_home": true, "servo_down_speed": 150, "servo_max": 28000, "servo_min": 7500, "servo_up_speed": 150, "slice_ms": 30, "steps_per_mm": 100.0, "travel_speed_mm_s": 60.0, "z_down_max": 0.0}
+    0.000 LOG Debug log: C:\Users\myloh\Downloads\DrawbotSender_v3\DrawbotSender\logs\run-20261218-185059.log
+    0.030 >> v
+    0.033 << b'EBBv13_and_above EB Firmware Version 2.8.1\r\n' (2.9 ms)
+    0.058 OPEN COM5 -> EBBv13_and_above EB Firmware Version 2.8.1
+    0.058 LOG Connected: EBBv13_and_above EB Firmware Version 2.8.1 on COM5
+    0.059 >> EM,1,1
+    0.060 << b'OK\r\n' (1.8 ms)
+    0.060 >> CS
+    0.061 << b'OK\r\n' (0.9 ms)
+    0.061 >> QS
+    0.063 << b'0,0\n' (2.0 ms)
+    0.063 << b'\rOK\r\n' (trailing)
+    0.063 >> SC,4,13650
+    0.064 << b'OK\r\n' (1.3 ms)
+    0.065 >> SC,5,20825
+    0.066 << b'OK\r\n' (1.6 ms)
+    0.066 >> SC,11,750
+    0.067 << b'OK\r\n' (1.4 ms)
+    0.068 >> SC,12,750
+    0.069 << b'OK\r\n' (1.6 ms)
+    0.069 >> SP,1,233
+    0.070 << b'OK\r\n' (1.4 ms)
+    0.304 >> QB
+    0.306 << b'0\r\n' (2.3 ms)
+    0.306 << b'OK\r\n' (trailing)
+    0.306 >> SM,30,6,3
+    0.309 << b'OK\r\n' (2.2 ms)
+    0.322 >> SM,31,18,7
+    0.325 << b'OK\r\n' (3.7 ms)
+    0.353 >> SM,30,29,13
+    0.356 << b'OK\r\n' (3.0 ms)
+    0.383 >> SM,30,42,18
+    0.386 << b'OK\r\n' (3.2 ms)
+    0.413 >> SM,30,54,23
+    0.416 << b'OK\r\n' (3.0 ms)
+    0.443 >> SM,31,65,28
+    0.446 << b'OK\r\n' (3.3 ms)
+    0.474 >> SM,30,77,34
+    0.477 << b'OK\r\n' (3.0 ms)
+    0.505 >> SM,30,89,38
+    0.507 << b'OK\r\n' (3.2 ms)
+    0.534 >> SM,30,101,44
+    0.537 << b'OK\r\n' (3.0 ms)
+    0.564 >> SM,31,113,49
+    0.567 << b'OK\r\n' (3.5 ms)
+    0.596 >> SM,30,125,53
+    0.598 << b'OK\r\n' (3.3 ms)
+    0.625 >> SM,30,137,59
+    0.628 << b'OK\r\n' (3.1 ms)
+    0.655 >> SM,30,148,65
+    0.658 << b'OK\r\n' (2.8 ms)
+    0.685 >> SM,31,161,69
+    0.688 << b'OK\r\n' (3.5 ms)
+    0.715 >> SM,30,172,74
+    0.719 << b'OK\r\n' (3.2 ms)
+    0.746 >> SM,30,184,80
+    0.749 << b'OK\r\n' (3.1 ms)
+    0.776 >> SM,30,196,84
+    0.779 << b'OK\r\n' (3.0 ms)
+    0.806 >> SM,31,208,90
+    0.809 << b'OK\r\n' (3.8 ms)
+    0.810 >> QB
+    0.811 << b'0\r\n' (1.6 ms)
+    0.811 << b'OK\r\n' (trailing)
+    0.837 >> SM,30,220,95
+    0.840 << b'OK\r\n' (3.6 ms)
+    0.867 >> SM,30,232,100
+    0.870 << b'OK\r\n' (3.5 ms)
+    0.897 >> SM,30,235,102
+    0.900 << b'OK\r\n' (3.7 ms)
+    0.927 >> SM,31,236,102
+    0.930 << b'OK\r\n' (3.3 ms)
+    0.958 >> SM,30,236,101
+    0.961 << b'OK\r\n' (3.1 ms)
+    0.988 >> SM,30,235,102
+    0.991 << b'OK\r\n' (3.5 ms)
+    1.018 >> SM,30,236,102
+    1.021 << b'OK\r\n' (3.6 ms)
+    1.048 >> SM,31,236,102
+    1.051 << b'OK\r\n' (3.7 ms)
+    1.079 >> SM,30,235,102
