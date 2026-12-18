@@ -32,6 +32,8 @@ DEFAULTS = {
     "pace_lead_ms": 15,             # send next move this long before the last one ends
     "button_poll_s": 0.5,
     "reconnect_s": 20,
+    "recover_attempts": 3,          # tries before the job reports STUCK and waits
+    "stuck_wait_s": 3,              # how often a stuck job re-checks the board
     "debug_log": True,              # writes logs/run-YYYYMMDD-HHMMSS.log
     "log_dir": "logs",
     "min_travel_mm": 0.25,          # skip pen-up hops shorter than this

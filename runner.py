@@ -1,7 +1,8 @@
 """Executes a Job on the board: paced streaming, pause/resume/stop, recovery from serial drops."""
-import time
+import time, traceback
 
 from ebb import EBB, EBBError, EBBTimeout
+from planner import plan
 
 class Aborted(Exception): pass
 class PositionLost(Exception): pass
@@ -28,23 +29,35 @@ class Plotter:
         self.pen_up_state = True
         self.have_qs = True
         self._last_poll = 0.0
+        self._port_lost = False
 
     # ---- helpers ----------------------------------------------------
     def _steps(self, x, y):
         return (int(round((x + y) * self.spm)), int(round((x - y) * self.spm)))
+
+    def _mm(self, steps):
+        m1, m2 = steps
+        return (m1 + m2) / 2 / self.spm, (m1 - m2) / 2 / self.spm
 
     def _wait_until(self, t):
         d = t - time.monotonic()
         if d > 0 and self.paced: self.sleep(d)
 
     def _retry(self, fn, what):
-        """For idempotent commands (pen, servo, query)."""
-        for attempt in range(4):
+        """For idempotent commands (pen, servo, query). Never gives up on a drawing:
+        after a few failed tries it reports STUCK and waits for the board."""
+        tries = 0
+        while True:
             try: return fn()
             except EBBError as e:
+                tries += 1
                 self.log("! %s failed (%s) - reconnecting" % (what, e))
-                self.board.reconnect(self.cfg["reconnect_s"], self.sleep)
-        raise EBBError("%s kept failing" % what)
+                if tries >= self.cfg["recover_attempts"]:
+                    self._wait_for_board(e)
+                    tries = 0
+                    continue
+                try: self.board.reconnect(self.cfg["reconnect_s"], self.sleep)
+                except EBBError: pass           # the next try counts as another attempt
 
     # ---- setup ------------------------------------------------------
     def connect(self):
@@ -145,6 +158,7 @@ class Plotter:
             try: actual = self.board.steps()          # try the existing connection first
             except EBBError: actual = None
         if actual is None:
+            self._port_lost = True
             self.board.reconnect(self.cfg["reconnect_s"], self.sleep)
             if not self.have_qs:
                 raise PositionLost("serial dropped and board cannot report position")
@@ -163,6 +177,57 @@ class Plotter:
         raise PositionLost("position mismatch after reconnect (board at %s, expected %s or %s)"
                            % (actual, before, targets[k]))
 
+    def _wait_for_board(self, err):
+        """Recovery failed several times: flag it and wait until the board answers again."""
+        self.log("STUCK: board not answering (%s). Check the USB cable. Unplugging and replugging "
+                 "it is fine; the job continues when the board is back. Press q to quit." % err)
+        while True:
+            self._poll()
+            if self.ctl.state == "stop": raise Aborted()
+            try:
+                self.board.reconnect(self.cfg["stuck_wait_s"], self.sleep)
+                self.log("Board is back - resuming.")
+                return
+            except EBBError:
+                pass
+
+    def _goto(self, target):
+        """Pen-up travel to an absolute step position, using the same safe slice loop."""
+        if self.abs == target: return
+        c = self.cfg
+        v = min(c["travel_speed_mm_s"], c["max_speed_mm_s"])
+        sl = plan([self._mm(self.abs), self._mm(target)], v, c["accel_travel_mm_s2"],
+                  c["corner_deviation_mm"], c["slice_ms"])
+        self.pen(True)
+        saved = self.done_ms
+        self._run_slices(sl, False)
+        self.done_ms = saved
+
+    def _home_and_return(self, drawing):
+        here = self.abs
+        self.log("Port was lost - going back to 0,0, then returning to where it stopped.")
+        self._goto((0, 0))
+        self._goto(here)
+        if drawing: self.pen(False)
+
+    def _recover_patient(self, targets, k, start_abs, drawing):
+        tries = 0
+        while True:
+            try:
+                k = self._recover(targets, k, start_abs, drawing)
+                break
+            except EBBError as e:
+                tries += 1
+                if tries < self.cfg["recover_attempts"]:
+                    self.log("! recovery attempt %d failed (%s) - trying again" % (tries, e))
+                    continue
+                self._wait_for_board(e)
+                tries = 0
+        if self._port_lost:
+            self._port_lost = False
+            self._home_and_return(drawing)
+        return k
+
     def _run_slices(self, slices, drawing):
         targets = [self._steps(x, y) for _, x, y in slices]
         start_abs = self.abs
@@ -177,7 +242,7 @@ class Plotter:
                 k += 1
             except EBBError as e:
                 self.log("! %s" % e)
-                k = self._recover(targets, k, start_abs, drawing)
+                k = self._recover_patient(targets, k, start_abs, drawing)
             self.done_ms = base + cum[k]
             if k:
                 t = targets[k - 1]
@@ -201,6 +266,12 @@ class Plotter:
             self.log("Done in %.0f s." % (time.monotonic() - t_start))
         except Aborted:
             self.log("Stopped.")
+        except PositionLost as e:
+            self.log("STOPPED: lost track of the pen position (%s). Put the pen at the start corner "
+                     "by hand before running again." % e)
+        except Exception as e:
+            self.log("STOPPED: unexpected error: %s" % e)
+            if self.dbg: self.dbg.log(traceback.format_exc())
         finally:
             self.finish()
             if self.dbg:
