@@ -1,0 +1,354 @@
+    0.000 START 2026-12-18 19:08:29 | python 3.15.3 | Windows-11-10.0.26300-SP0
+    0.000 pyserial 3.5
+    0.000 CONFIG {"accel_draw_mm_s2": 100.0, "accel_travel_mm_s2": 100.0, "arc_tolerance_mm": 0.02, "button_poll_s": 0.5, "corner_deviation_mm": 0.05, "debug_log": true, "draw_speed_mm_s": 20.0, "log_dir": "logs", "max_speed_mm_s": 88.0, "min_travel_mm": 0.25, "offset_x_mm": 0.0, "offset_y_mm": 0.0, "origin": "bottom-left", "pace_lead_ms": 15, "page_h_mm": 297.0, "page_w_mm": 420.0, "pen_down_delay_ms": 0, "pen_down_pct": 65, "pen_mode": "z", "pen_up_delay_ms": 0, "pen_up_pct": 20, "port": null, "reconnect_s": 20, "return_home": true, "servo_down_speed": 150, "servo_max": 28000, "servo_min": 7500, "servo_up_speed": 150, "slice_ms": 30, "steps_per_mm": 100.0, "travel_speed_mm_s": 60.0, "z_down_max": 0.0}
+    0.000 LOG Debug log: C:\Users\myloh\Documents\DrawbotSender_v3\DrawbotSender\logs\run-20261218-190829.log
+    0.030 >> v
+    0.032 << b'EBBv13_and_above EB Firmware Version 2.8.1\r\n' (2.7 ms)
+    0.058 OPEN COM4 -> EBBv13_and_above EB Firmware Version 2.8.1
+    0.058 LOG Connected: EBBv13_and_above EB Firmware Version 2.8.1 on COM4
+    0.059 >> EM,1,1
+    0.060 << b'OK\r\n' (1.6 ms)
+    0.060 >> CS
+    0.061 << b'OK\r\n' (1.0 ms)
+    0.061 >> QS
+    0.063 << b'0,0\n' (2.0 ms)
+    0.063 << b'\rOK\r\n' (trailing)
+    0.063 >> SC,4,11600
+    0.064 << b'OK\r\n' (1.3 ms)
+    0.065 >> SC,5,20825
+    0.066 << b'OK\r\n' (1.6 ms)
+    0.066 >> SC,11,750
+    0.067 << b'OK\r\n' (1.4 ms)
+    0.068 >> SC,12,750
+    0.069 << b'OK\r\n' (2.1 ms)
+    0.070 >> SP,1,300
+    0.071 << b'OK\r\n' (1.5 ms)
+    0.371 >> QB
+    0.372 << b'0\r\n' (1.3 ms)
+    0.372 << b'OK\r\n' (trailing)
+    0.373 >> SM,30,6,3
+    0.376 << b'OK\r\n' (3.5 ms)
+    0.388 >> SM,31,18,7
+    0.391 << b'OK\r\n' (3.1 ms)
+    0.419 >> SM,30,29,13
+    0.421 << b'OK\r\n' (2.8 ms)
+    0.449 >> SM,30,42,18
+    0.452 << b'OK\r\n' (2.9 ms)
+    0.480 >> SM,30,54,23
+    0.482 << b'OK\r\n' (3.1 ms)
+    0.509 >> SM,31,65,28
+    0.512 << b'OK\r\n' (3.3 ms)
+    0.540 >> SM,30,77,34
+    0.543 << b'OK\r\n' (3.0 ms)
+    0.570 >> SM,30,89,38
+    0.573 << b'OK\r\n' (3.1 ms)
+    0.600 >> SM,30,101,44
+    0.603 << b'OK\r\n' (3.0 ms)
+    0.630 >> SM,31,113,49
+    0.633 << b'OK\r\n' (3.6 ms)
+    0.661 >> SM,30,125,53
+    0.663 << b'OK\r\n' (2.7 ms)
+    0.691 >> SM,30,137,59
+    0.694 << b'OK\r\n' (3.3 ms)
+    0.721 >> SM,30,148,65
+    0.724 << b'OK\r\n' (2.9 ms)
+    0.751 >> SM,31,161,69
+    0.754 << b'OK\r\n' (3.8 ms)
+    0.782 >> SM,30,172,74
+    0.785 << b'OK\r\n' (3.0 ms)
+    0.812 >> SM,30,184,80
+    0.815 << b'OK\r\n' (3.3 ms)
+    0.842 >> SM,30,196,84
+    0.845 << b'OK\r\n' (3.1 ms)
+    0.872 >> SM,31,208,90
+    0.875 << b'OK\r\n' (3.3 ms)
+    0.876 >> QB
+    0.877 << b'0\r\n' (1.5 ms)
+    0.877 << b'OK\r\n' (trailing)
+    0.903 >> SM,30,220,95
+    0.906 << b'OK\r\n' (3.4 ms)
+    0.933 >> SM,30,232,100
+    0.936 << b'OK\r\n' (3.2 ms)
+    0.963 >> SM,30,235,102
+    0.966 << b'OK\r\n' (3.3 ms)
+    0.993 >> SM,31,236,102
+    0.996 << b'OK\r\n' (3.4 ms)
+    1.024 >> SM,30,236,101
+    1.027 << b'OK\r\n' (3.5 ms)
+    1.055 >> SM,30,235,102
+    1.059 << b'OK\r\n' (4.4 ms)
+    1.084 >> SM,30,236,102
+    1.087 << b'OK\r\n' (3.5 ms)
+    1.114 >> SM,31,236,102
+    1.117 << b'OK\r\n' (3.5 ms)
+    1.145 >> SM,30,235,102
+    1.148 << b'OK\r\n' (3.4 ms)
+    1.175 >> SM,30,236,101
+    1.178 << b'OK\r\n' (3.5 ms)
+    1.205 >> SM,30,236,102
+    2.273 TIMEOUT on SM,30,236,102: nothing for 1068 ms (in_waiting=0)
+    2.273 LOG ! no reply to 'SM,30,236,102'
+    2.273 LOG ! serial problem at slice 28 - recovering
+    2.474 >> QS
+    2.477 << b'4262,1840\n' (3.1 ms)
+    2.477 << b'\rOK\r\n' (trailing)
+    2.477 RECOVER slice 28: board=(4262, 1840)  before=(4262, 1840)  target=(4498, 1942)
+    2.478 >> QB
+    2.479 << b'0\r\n' (1.3 ms)
+    2.479 << b'OK\r\n' (trailing)
+    2.480 >> SM,30,236,102
+    2.482 << b'OK\r\n' (2.5 ms)
+    2.495 >> SM,31,235,102
+    2.498 << b'OK\r\n' (3.4 ms)
+    2.526 >> SM,30,232,100
+    2.529 << b'OK\r\n' (3.1 ms)
+    2.556 >> SM,30,220,95
+    2.559 << b'OK\r\n' (3.3 ms)
+    2.586 >> SM,30,208,90
+    2.589 << b'OK\r\n' (3.1 ms)
+    2.616 >> SM,31,196,84
+    2.619 << b'OK\r\n' (3.2 ms)
+    2.647 >> SM,30,184,80
+    2.650 << b'OK\r\n' (3.0 ms)
+    2.677 >> SM,30,172,74
+    2.680 << b'OK\r\n' (3.1 ms)
+    2.707 >> SM,30,161,69
+    2.710 << b'OK\r\n' (3.2 ms)
+    2.737 >> SM,31,148,65
+    2.742 << b'OK\r\n' (4.9 ms)
+    2.768 >> SM,30,137,59
+    2.771 << b'OK\r\n' (3.0 ms)
+    2.798 >> SM,30,125,53
+    2.801 << b'OK\r\n' (3.0 ms)
+    2.828 >> SM,30,113,49
+    2.831 << b'OK\r\n' (3.1 ms)
+    2.858 >> SM,31,101,44
+    2.861 << b'OK\r\n' (3.5 ms)
+    2.889 >> SM,30,89,38
+    2.891 << b'OK\r\n' (2.7 ms)
+    2.919 >> SM,30,77,34
+    2.921 << b'OK\r\n' (2.6 ms)
+    2.950 >> SM,30,65,28
+    2.952 << b'OK\r\n' (3.2 ms)
+    2.980 >> SM,31,54,23
+    2.983 << b'OK\r\n' (3.7 ms)
+    2.983 >> QB
+    2.984 << b'0\r\n' (1.2 ms)
+    2.984 << b'OK\r\n' (trailing)
+    3.010 >> SM,30,42,18
+    3.013 << b'OK\r\n' (2.9 ms)
+    3.041 >> SM,30,29,13
+    3.043 << b'OK\r\n' (3.0 ms)
+    3.070 >> SM,30,18,7
+    3.073 << b'OK\r\n' (3.1 ms)
+    3.100 >> SM,31,6,3
+    3.103 << b'OK\r\n' (3.4 ms)
+    3.146 >> SP,0,300
+    3.147 << b'OK\r\n' (1.2 ms)
+    3.447 >> SM,13,1,-1
+    3.450 << b'OK\r\n' (3.2 ms)
+    3.451 >> SM,11,2,-2
+    3.464 << b'OK\r\n' (13.2 ms)
+    3.465 >> SM,11,3,-3
+    3.477 << b'OK\r\n' (12.4 ms)
+    3.478 >> SM,10,4,-4
+    3.488 << b'OK\r\n' (11.1 ms)
+    3.489 >> QB
+    3.490 << b'0\r\n' (1.2 ms)
+    3.490 << b'OK\r\n' (trailing)
+    3.491 >> SM,19,10,-10
+    3.499 << b'OK\r\n' (9.4 ms)
+    3.500 >> SM,6,5,-3
+    3.510 << b'OK\r\n' (9.9 ms)
+    3.511 >> SM,5,5,-1
+    3.529 << b'OK\r\n' (18.4 ms)
+    3.530 >> SM,5,5,1
+    3.535 << b'OK\r\n' (5.5 ms)
+    3.537 >> SM,5,5,3
+    3.541 << b'OK\r\n' (4.1 ms)
+    3.542 >> SM,30,30,30
+    3.545 << b'OK\r\n' (3.5 ms)
+    3.557 >> SM,30,39,39
+    3.560 << b'OK\r\n' (2.8 ms)
+    3.588 >> SM,30,48,48
+    3.591 << b'OK\r\n' (3.1 ms)
+    3.617 >> SM,30,57,57
+    3.620 << b'OK\r\n' (2.7 ms)
+    3.647 >> SM,30,60,60
+    3.650 << b'OK\r\n' (2.8 ms)
+    3.677 >> SM,30,60,60
+    3.680 << b'OK\r\n' (3.1 ms)
+    3.708 >> SM,30,60,60
+    3.710 << b'OK\r\n' (3.0 ms)
+    3.738 >> SM,31,60,60
+    3.741 << b'OK\r\n' (3.6 ms)
+    3.769 >> SM,30,60,60
+    3.771 << b'OK\r\n' (3.0 ms)
+    3.799 >> SM,30,60,60
+    3.802 << b'OK\r\n' (3.4 ms)
+    3.828 >> SM,30,61,61
+    3.831 << b'OK\r\n' (2.8 ms)
+    3.858 >> SM,30,60,60
+    3.861 << b'OK\r\n' (3.0 ms)
+    3.889 >> SM,30,60,60
+    3.891 << b'OK\r\n' (3.1 ms)
+    3.919 >> SM,30,60,60
+    3.922 << b'OK\r\n' (3.8 ms)
+    3.949 >> SM,30,60,60
+    3.952 << b'OK\r\n' (3.7 ms)
+    3.979 >> SM,30,60,60
+    3.982 << b'OK\r\n' (3.7 ms)
+    4.009 >> SM,30,60,60
+    4.011 << b'OK\r\n' (3.0 ms)
+    4.012 >> QB
+    4.013 << b'0\r\n' (1.6 ms)
+    4.014 << b'OK\r\n' (trailing)
+    4.038 >> SM,30,60,60
+    4.041 << b'OK\r\n' (3.0 ms)
+    4.069 >> SM,30,61,61
+    4.072 << b'OK\r\n' (3.1 ms)
+    4.099 >> SM,30,60,60
+    4.102 << b'OK\r\n' (3.1 ms)
+    4.128 >> SM,30,60,60
+    4.131 << b'OK\r\n' (2.8 ms)
+    4.158 >> SM,30,60,60
+    4.161 << b'OK\r\n' (2.8 ms)
+    4.188 >> SM,30,60,60
+    4.192 << b'OK\r\n' (4.0 ms)
+    4.219 >> SM,31,60,60
+    4.222 << b'OK\r\n' (3.7 ms)
+    4.249 >> SM,30,60,60
+    4.253 << b'OK\r\n' (4.0 ms)
+    4.280 >> SM,30,60,60
+    4.284 << b'OK\r\n' (4.8 ms)
+    4.310 >> SM,30,61,61
+    4.315 << b'OK\r\n' (5.7 ms)
+    4.340 >> SM,30,60,60
+    5.400 TIMEOUT on SM,30,60,60: nothing for 1060 ms (in_waiting=0)
+    5.400 LOG ! no reply to 'SM,30,60,60'
+    5.400 LOG ! serial problem at slice 36 - recovering
+    5.601 >> QS
+    5.604 << b'8707,4607\n' (3.0 ms)
+    5.604 << b'\rOK\r\n' (trailing)
+    5.604 RECOVER slice 36: board=(8707, 4607)  before=(8707, 4607)  target=(8767, 4667)
+    5.605 >> QB
+    5.606 << b'0\r\n' (1.4 ms)
+    5.606 << b'OK\r\n' (trailing)
+    5.606 >> SM,30,60,60
+    5.608 << b'OK\r\n' (2.5 ms)
+    5.621 >> SM,30,60,60
+    5.624 << b'OK\r\n' (2.8 ms)
+    5.651 >> SM,30,60,60
+    5.654 << b'OK\r\n' (2.7 ms)
+    5.681 >> SM,30,60,60
+    5.684 << b'OK\r\n' (3.4 ms)
+    5.712 >> SM,30,60,60
+    5.714 << b'OK\r\n' (3.2 ms)
+    5.741 >> SM,30,60,60
+    5.744 << b'OK\r\n' (2.8 ms)
+    5.772 >> SM,30,60,60
+    5.775 << b'OK\r\n' (3.2 ms)
+    5.802 >> SM,30,61,61
+    5.804 << b'OK\r\n' (3.1 ms)
+    5.831 >> SM,30,60,60
+    5.834 << b'OK\r\n' (2.9 ms)
+    5.861 >> SM,30,60,60
+    5.864 << b'OK\r\n' (3.1 ms)
+    5.892 >> SM,30,60,60
+    5.894 << b'OK\r\n' (3.1 ms)
+    5.921 >> SM,30,60,60
+    5.924 << b'OK\r\n' (2.7 ms)
+    5.951 >> SM,31,60,60
+    5.954 << b'OK\r\n' (3.4 ms)
+    5.983 >> SM,30,60,60
+    5.985 << b'OK\r\n' (3.1 ms)
+    6.012 >> SM,30,56,56
+    6.015 << b'OK\r\n' (3.1 ms)
+    6.042 >> SM,30,46,46
+    6.045 << b'OK\r\n' (2.6 ms)
+    6.072 >> SM,20,32,18
+    6.075 << b'OK\r\n' (2.6 ms)
+    6.093 >> SM,21,36,0
+    6.097 << b'OK\r\n' (5.0 ms)
+    6.113 >> SM,20,32,-18
+    6.118 << b'OK\r\n' (4.6 ms)
+    6.119 >> QB
+    6.121 << b'0\r\n' (1.7 ms)
+    6.121 << b'OK\r\n' (trailing)
+    6.134 >> SM,30,46,-46
+    6.139 << b'OK\r\n' (6.0 ms)
+    6.163 >> SM,30,55,-55
+    6.166 << b'OK\r\n' (2.7 ms)
+    6.193 >> SM,30,60,-60
+    6.196 << b'OK\r\n' (3.4 ms)
+    6.223 >> SM,30,60,-60
+    6.226 << b'OK\r\n' (2.9 ms)
+    6.253 >> SM,30,60,-60
+    7.315 TIMEOUT on SM,30,60,-60: nothing for 1062 ms (in_waiting=0)
+    7.315 LOG ! no reply to 'SM,30,60,-60'
+    7.316 LOG ! serial problem at slice 59 - recovering
+    7.516 >> QS
+    7.519 << b'9971,5329\n' (3.2 ms)
+    7.519 << b'\rOK\r\n' (trailing)
+    7.519 RECOVER slice 59: board=(9971, 5329)  before=(9971, 5329)  target=(10031, 5269)
+    7.521 >> QB
+    7.522 << b'0\r\n' (1.7 ms)
+    7.522 << b'OK\r\n' (trailing)
+    7.523 >> SM,30,60,-60
+    7.525 << b'OK\r\n' (2.8 ms)
+    7.538 >> SM,30,60,-60
+    7.541 << b'OK\r\n' (3.7 ms)
+    7.568 >> SM,30,60,-60
+    7.571 << b'OK\r\n' (3.7 ms)
+    7.598 >> SM,30,60,-60
+    7.601 << b'OK\r\n' (3.7 ms)
+    7.628 >> SM,30,60,-60
+    7.631 << b'OK\r\n' (3.7 ms)
+    7.658 >> SM,30,60,-60
+    7.662 << b'OK\r\n' (4.0 ms)
+    7.688 >> SM,30,60,-60
+    7.691 << b'OK\r\n' (3.5 ms)
+    7.718 >> SM,30,60,-60
+    7.721 << b'OK\r\n' (3.7 ms)
+    7.748 >> SM,30,60,-60
+    7.751 << b'OK\r\n' (3.6 ms)
+    7.778 >> SM,30,60,-60
+    7.780 << b'OK\r\n' (2.8 ms)
+    7.808 >> SM,30,60,-60
+    7.811 << b'OK\r\n' (3.6 ms)
+    7.838 >> SM,30,60,-60
+    7.841 << b'OK\r\n' (3.5 ms)
+    7.868 >> SM,30,60,-60
+    7.870 << b'OK\r\n' (2.8 ms)
+    7.898 >> SM,30,60,-60
+    8.411 >> SP,1,300
+    9.505 TIMEOUT on SP,1,300: nothing for 1094 ms (in_waiting=0)
+    9.505 LOG ! pen failed (no reply to 'SP,1,300') - reconnecting
+    9.505 RECONNECT
+    9.533 >> v
+   12.119 TIMEOUT on v: nothing for 2586 ms (in_waiting=0)
+   12.646 >> v
+   15.214 TIMEOUT on v: nothing for 2569 ms (in_waiting=0)
+   15.742 >> v
+   18.327 TIMEOUT on v: nothing for 2585 ms (in_waiting=0)
+   18.994 open COM4 failed: Cannot configure port, something went wrong. Original message: PermissionError(13, 'A device attached to the system is not functioning.', None, 31)
+   19.684 open COM4 failed: Cannot configure port, something went wrong. Original message: PermissionError(13, 'A device attached to the system is not functioning.', None, 31)
+   20.375 open COM4 failed: Cannot configure port, something went wrong. Original message: PermissionError(13, 'A device attached to the system is not functioning.', None, 31)
+   21.065 open COM4 failed: Cannot configure port, something went wrong. Original message: PermissionError(13, 'A device attached to the system is not functioning.', None, 31)
+   21.755 open COM4 failed: Cannot configure port, something went wrong. Original message: PermissionError(13, 'A device attached to the system is not functioning.', None, 31)
+   22.447 open COM4 failed: Cannot configure port, something went wrong. Original message: PermissionError(13, 'A device attached to the system is not functioning.', None, 31)
+   23.137 open COM4 failed: Cannot configure port, something went wrong. Original message: PermissionError(13, 'A device attached to the system is not functioning.', None, 31)
+   23.826 open COM4 failed: Cannot configure port, something went wrong. Original message: PermissionError(13, 'A device attached to the system is not functioning.', None, 31)
+   24.517 open COM4 failed: Cannot configure port, something went wrong. Original message: PermissionError(13, 'A device attached to the system is not functioning.', None, 31)
+   25.207 open COM4 failed: Cannot configure port, something went wrong. Original message: PermissionError(13, 'A device attached to the system is not functioning.', None, 31)
+   25.896 open COM4 failed: Cannot configure port, something went wrong. Original message: PermissionError(13, 'A device attached to the system is not functioning.', None, 31)
+   26.584 open COM4 failed: Cannot configure port, something went wrong. Original message: PermissionError(13, 'A device attached to the system is not functioning.', None, 31)
+   27.272 open COM4 failed: Cannot configure port, something went wrong. Original message: PermissionError(13, 'A device attached to the system is not functioning.', None, 31)
+   27.963 open COM4 failed: Cannot configure port, something went wrong. Original message: PermissionError(13, 'A device attached to the system is not functioning.', None, 31)
+   28.651 open COM4 failed: Cannot configure port, something went wrong. Original message: PermissionError(13, 'A device attached to the system is not functioning.', None, 31)
+   29.343 open COM4 failed: Cannot configure port, something went wrong. Original message: PermissionError(13, 'A device attached to the system is not functioning.', None, 31)
+   30.034 open COM4 failed: Cannot configure port, something went wrong. Original message: PermissionError(13, 'A device attached to the system is not functioning.', None, 31)
+   30.034 LOG cleanup: Could not reconnect: No EiBotBoard answered (Cannot configure port, something went wrong. Original message: PermissionError(13, 'A device attached to the system is not functioning.', None, 31)). Use --port COMx.
+   30.034 PLAN pen-down paths=1 steps_per_mm=100.0
+   30.034 SUMMARY commands=152 timeouts=8 late_replies=0 recoveries={'cmd_not_executed': 3}
+   30.034 SUMMARY move round-trip ms: mean=3.8 median=3.2 p95=6.0 max=18.4 n=122

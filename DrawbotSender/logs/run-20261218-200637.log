@@ -1,0 +1,50 @@
+    0.032 START 2026-12-18 20:06:37 | python 3.15.3 | Windows-11-10.0.26300-SP0
+    0.032 pyserial 3.5
+    0.032 CONFIG {"accel_draw_mm_s2": 100.0, "accel_travel_mm_s2": 100.0, "arc_tolerance_mm": 0.02, "button_poll_s": 0.5, "corner_deviation_mm": 0.05, "debug_log": true, "draw_speed_mm_s": 20.0, "log_dir": "logs", "max_speed_mm_s": 88.0, "min_travel_mm": 0.25, "offset_x_mm": 0.0, "offset_y_mm": 0.0, "origin": "bottom-left", "pace_lead_ms": 15, "page_h_mm": 297.0, "page_w_mm": 420.0, "pen_down_delay_ms": 0, "pen_down_pct": 65, "pen_mode": "z", "pen_up_delay_ms": 0, "pen_up_pct": 30, "port": null, "reconnect_s": 20, "recover_attempts": 3, "return_home": true, "servo_down_speed": 150, "servo_max": 28000, "servo_min": 7500, "servo_up_speed": 150, "slice_ms": 30, "steps_per_mm": 100.0, "stuck_wait_s": 3, "travel_speed_mm_s": 60.0, "z_down_max": 0.0}
+    0.032 LOG Debug log: C:\Users\myloh\Documents\DrawbotSender_v3\DrawbotSender\logs\run-20261218-200637.log
+    0.061 >> v
+    0.063 << b'EBBv13_and_above EB Firmware Version 2.8.1\r\n' (1.9 ms)
+    0.088 OPEN COM7 -> EBBv13_and_above EB Firmware Version 2.8.1
+    0.088 LOG Connected: EBBv13_and_above EB Firmware Version 2.8.1 on COM7
+    0.089 >> EM,1,1
+    0.089 << b'OK\r\n' (0.8 ms)
+    0.089 >> CS
+    0.090 << b'OK\r\n' (0.5 ms)
+    0.090 >> QS
+    0.091 << b'0,0\n' (1.1 ms)
+    0.091 << b'\rOK\r\n' (trailing)
+    0.091 >> SC,4,13650
+    0.092 << b'OK\r\n' (1.2 ms)
+    0.092 >> SC,5,20825
+    0.093 << b'OK\r\n' (0.9 ms)
+    0.093 >> SC,11,750
+    0.094 << b'OK\r\n' (1.0 ms)
+    0.094 >> SC,12,750
+    0.095 << b'OK\r\n' (0.9 ms)
+    0.095 >> SP,1,233
+    0.096 << b'OK\r\n' (0.9 ms)
+    0.330 >> QB
+    0.331 << b'0\r\n' (1.2 ms)
+    0.331 << b'OK\r\n' (trailing)
+    0.331 >> SM,30,5,-4
+    0.334 << b'OK\r\n' (2.4 ms)
+    0.346 >> SM,30,14,-13
+    0.349 << b'OK\r\n' (2.6 ms)
+    0.376 >> SM,30,23,-22
+    0.379 << b'OK\r\n' (2.6 ms)
+    0.407 >> SM,30,32,-30
+    0.409 << b'OK\r\n' (2.8 ms)
+    0.437 >> SM,30,42,-39
+    0.439 << b'OK\r\n' (2.8 ms)
+    0.467 >> SM,30,51,-48
+    0.469 << b'OK\r\n' (2.8 ms)
+    0.497 >> SM,30,61,-56
+    0.499 << b'OK\r\n' (2.7 ms)
+    0.527 >> SM,30,70,-66
+    0.529 << b'OK\r\n' (2.7 ms)
+    0.531 LOG Stopped.
+    0.571 >> EM,0,0
+    0.572 << b'OK\r\n' (0.9 ms)
+    0.573 PLAN pen-down paths=0 steps_per_mm=100.0
+    0.573 SUMMARY commands=19 timeouts=0 late_replies=0 recoveries={}
+    0.573 SUMMARY move round-trip ms: mean=2.7 median=2.7 p95=2.8 max=2.8 n=8
