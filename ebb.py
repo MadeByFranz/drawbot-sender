@@ -85,14 +85,18 @@ class EBB:
 
     # ---- low level --------------------------------------------------
     def _raw_readline(self, timeout=None):
-        if timeout is not None:
-            old, self.ser.timeout = self.ser.timeout, timeout
+        # Every serial error (Windows drops the port mid-read, the timeout setter can fail too)
+        # must become an EBBError so the recovery code sees it. Nothing may escape as SerialException.
+        old = None
         try:
+            if timeout is not None:
+                old = self.ser.timeout
+                self.ser.timeout = timeout
             return self.ser.readline()
         except Exception as e:
             raise EBBError("serial read failed: %s" % e)
         finally:
-            if timeout is not None:
+            if old is not None:
                 try: self.ser.timeout = old
                 except Exception: pass
 

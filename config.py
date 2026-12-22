@@ -4,8 +4,8 @@ import json, os
 DEFAULTS = {
     # --- machine (from your idraw_conf.py) ---
     "steps_per_mm": 100.0,          # 2540 steps/inch (board runs 8x; measured: 200 gave 2x size)
-    "page_w_mm": 420.0,             # A3 landscape travel (X)
-    "page_h_mm": 297.0,             # A3 (Y)
+    "page_w_mm": 380.0,             # machine travel X (38 cm)
+    "page_h_mm": 500.0,             # machine travel Y (50 cm)
     "origin": "bottom-left",        # G-code (0,0) = paper bottom-left ("top-left" = carriage home corner)
     "offset_x_mm": 0.0,             # shift whole drawing
     "offset_y_mm": 0.0,
@@ -32,6 +32,9 @@ DEFAULTS = {
     "pace_lead_ms": 15,             # send next move this long before the last one ends
     "button_poll_s": 0.5,
     "reconnect_s": 20,
+    "rotate_90": False,             # turn the loaded drawing 90 degrees (portrait sheet on landscape machine)
+    "recover_attempts": 3,          # tries before the job reports STUCK and waits
+    "stuck_wait_s": 3,              # how often a stuck job re-checks the board
     "debug_log": True,              # writes logs/run-YYYYMMDD-HHMMSS.log
     "log_dir": "logs",
     "min_travel_mm": 0.25,          # skip pen-up hops shorter than this

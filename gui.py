@@ -106,6 +106,9 @@ class App:
         st.configure("TCombobox", fieldbackground=PAGE, background=PAGE, foreground=TXT, arrowcolor=BLUE_H, bordercolor=EDGE,
                      lightcolor=EDGE, darkcolor=EDGE, selectbackground=PAGE, selectforeground=TXT, padding=5)
         st.map("TCombobox", fieldbackground=[("readonly", PAGE)], foreground=[("readonly", TXT)])
+        st.configure("Vertical.TScrollbar", background=EDGE, troughcolor=BG, bordercolor=BG, arrowcolor=MUT,
+                     lightcolor=EDGE, darkcolor=EDGE, gripcount=0, relief="flat", width=10)
+        st.map("Vertical.TScrollbar", background=[("active", BLUE), ("pressed", BLUE_H)], arrowcolor=[("active", TXT)])
         for k, v in (("background", PAGE), ("foreground", TXT), ("selectBackground", BLUE), ("selectForeground", "#fff")):
             self.root.option_add("*TCombobox*Listbox." + k, v)
 
@@ -133,12 +136,18 @@ class App:
     # ---------- layout ----------
     def _build(self):
         self.v = {}
-        outer = tk.Frame(self.root, bg=BG, width=312); outer.pack(side="left", fill="y", padx=(14, 0), pady=14); outer.pack_propagate(False)
-        sc = tk.Canvas(outer, bg=BG, highlightthickness=0, bd=0); sc.pack(fill="both", expand=True)
-        side = tk.Frame(sc, bg=BG); sc.create_window(0, 0, window=side, anchor="nw", width=306)
-        side.bind("<Configure>", lambda e: sc.configure(scrollregion=sc.bbox("all")))
+        outer = tk.Frame(self.root, bg=BG, width=318); outer.pack(side="left", fill="y", padx=(14, 0), pady=14); outer.pack_propagate(False)
+        sb = ttk.Scrollbar(outer, orient="vertical"); sb.pack(side="right", fill="y", padx=(6, 0))
+        scv = tk.Canvas(outer, bg=BG, highlightthickness=0, bd=0, yscrollcommand=sb.set); scv.pack(side="left", fill="both", expand=True)
+        sb.config(command=scv.yview)
+        side = tk.Frame(scv, bg=BG); scv.create_window(0, 0, window=side, anchor="nw", width=292)
+        def fit_region(*_):
+            scv.configure(scrollregion=(0, 0, 292, max(side.winfo_reqheight(), scv.winfo_height())))
+        side.bind("<Configure>", fit_region)
+        scv.bind("<Configure>", fit_region)
+        self.root.after(200, fit_region)
         def wheel(e):
-            if side.winfo_reqheight() > sc.winfo_height(): sc.yview_scroll(int(-e.delta / 120), "units")
+            if side.winfo_reqheight() > scv.winfo_height(): scv.yview_scroll(int(-e.delta / 120), "units")
         outer.bind("<Enter>", lambda e: self.root.bind_all("<MouseWheel>", wheel))
         outer.bind("<Leave>", lambda e: self.root.unbind_all("<MouseWheel>"))
         tk.Label(side, text="Pen plotter sender", bg=BG, fg=MUT, font=self.f_b).pack(anchor="w")
@@ -178,7 +187,25 @@ class App:
         r = tk.Frame(b, bg=CARD); r.pack(fill="x", pady=(8, 0))
         tk.Label(r, text="Origin", bg=CARD, fg=MUT, font=self.f_body, width=6, anchor="w").pack(side="left")
         self.origin = tk.StringVar(value=self.cfg["origin"])
-        ttk.Combobox(r, textvariable=self.origin, values=["bottom-left", "top-left"], state="readonly", width=13).pack(side="left")
+        ttk.Combobox(r, textvariable=self.origin, values=["bottom-left", "top-left", "drawing-top-left"], state="readonly", width=13).pack(side="left")
+        r = tk.Frame(b, bg=CARD); r.pack(fill="x", pady=(8, 0))
+        tk.Label(r, text="Move mm", bg=CARD, fg=MUT, font=self.f_body, width=8, anchor="w").pack(side="left")
+        tk.Label(r, text="X", bg=CARD, fg=MUT, font=self.f_body).pack(side="left")
+        self.v["offset_x_mm"] = tk.StringVar(value=str(self.cfg["offset_x_mm"])); self.entry(r, self.v["offset_x_mm"]).pack(side="left", padx=(4, 10))
+        tk.Label(r, text="Y", bg=CARD, fg=MUT, font=self.f_body).pack(side="left")
+        self.v["offset_y_mm"] = tk.StringVar(value=str(self.cfg["offset_y_mm"])); self.entry(r, self.v["offset_y_mm"]).pack(side="left", padx=(4, 0))
+        for k in ("offset_x_mm", "offset_y_mm"):
+            self.v[k].trace_add("write", lambda *a: self.on_offset())
+        r = tk.Frame(b, bg=CARD); r.pack(fill="x", pady=(8, 0))
+        tk.Label(r, text="Size", bg=CARD, fg=MUT, font=self.f_body, width=5, anchor="w").pack(side="left")
+        self.paper_btns = {}
+        for name in ("38x50", "A3", "A4"):
+            pb = self.btn(r, name, lambda n=name: self.set_paper(n), height=30)
+            pb.config(width=74); pb.pack(side="left", padx=(0, 4)); self.paper_btns[name] = pb
+        r = tk.Frame(b, bg=CARD); r.pack(fill="x", pady=(8, 0))
+        self.rot_btn = self.btn(r, "Rotate 90°", self.toggle_rotate, height=30)
+        self.rot_btn.pack(fill="x")
+        self.mark_paper()
         r = tk.Frame(b, bg=CARD); r.pack(fill="x", pady=(8, 0)); r.columnconfigure((0, 1), weight=1, uniform="a")
         self.btn(r, "Motors off", self.motors_off).grid(row=0, column=0, sticky="ew", padx=(0, 4))
         self.btn(r, "Save", self.save).grid(row=0, column=1, sticky="ew", padx=(4, 0))
@@ -249,6 +276,9 @@ class App:
         for k in ("draw_speed_mm_s", "travel_speed_mm_s"): c[k] = float(self.v[k].get())
         for k in ("pen_up_pct", "pen_down_pct"): c[k] = int(float(self.v[k].get()))
         c["origin"] = self.origin.get(); c["debug_log"] = bool(self.dbg_var.get())
+        for k in ("offset_x_mm", "offset_y_mm"):
+            try: c[k] = float(self.v[k].get())
+            except ValueError: c[k] = 0.0
 
     def save(self):
         try: self.pull_cfg(); config.save(self.cfg); self.say("Settings saved.")
@@ -268,10 +298,49 @@ class App:
         except AttributeError: self.say("Logs: " + d)
 
     # ---------- file ----------
+    PAPER = {"38x50": (380.0, 500.0), "A3": (420.0, 297.0), "A4": (297.0, 210.0)}   # mm
+
+    def mark_paper(self):
+        size = (self.cfg["page_w_mm"], self.cfg["page_h_mm"])
+        for name, pb in self.paper_btns.items():
+            pb.config(text=("● " if self.PAPER[name] == size else "") + name)
+        self.rot_btn.config(text=("● " if self.cfg.get("rotate_90") else "") + "Rotate 90°")
+
+    def on_offset(self):
+        """Move X/Y changed: redraw the loaded file at its new position (short delay while typing)."""
+        if getattr(self, "_off_after", None): self.root.after_cancel(self._off_after)
+        self._off_after = self.root.after(250, self._apply_offset)
+
+    def _apply_offset(self):
+        self._off_after = None
+        if self.busy: return
+        if getattr(self, "job_path", None): self.load(self.job_path)
+        else: self.redraw()
+
+    def toggle_rotate(self):
+        if self.busy: return
+        self.cfg["rotate_90"] = not self.cfg.get("rotate_90", False)
+        self.mark_paper()
+        self.say("Rotate 90°: %s" % ("on" if self.cfg["rotate_90"] else "off"))
+        if getattr(self, "job_path", None): self.load(self.job_path)
+        else: self.redraw()
+
+    def set_paper(self, name):
+        if self.busy: return
+        self.cfg["page_w_mm"], self.cfg["page_h_mm"] = self.PAPER[name]
+        self.mark_paper()
+        self.say("Paper set to %s (%g x %g mm)." % (name, *self.PAPER[name]))
+        if getattr(self, "job_path", None): self.load(self.job_path)
+        else: self.redraw()
+
     def open(self):
         if self.busy: return
         p = filedialog.askopenfilename(filetypes=[("G-code", "*.nc *.gcode *.tap *.ngc *.txt"), ("All files", "*.*")])
         if not p: return
+        self.load(p)
+
+    def load(self, p):
+        self.job_path = p
         try:
             self.pull_cfg(); self.job = build(open(p, encoding="utf-8", errors="replace").read(), self.cfg)
         except Exception as e:

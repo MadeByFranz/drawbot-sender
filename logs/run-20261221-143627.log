@@ -1,0 +1,25 @@
+    0.034 START 2026-12-21 14:36:27 | python 3.15.3 | Windows-11-10.0.26300-SP0
+    0.035 pyserial 3.5
+    0.035 CONFIG {"accel_draw_mm_s2": 100.0, "accel_travel_mm_s2": 100.0, "arc_tolerance_mm": 0.02, "button_poll_s": 0.5, "corner_deviation_mm": 0.05, "debug_log": true, "draw_speed_mm_s": 20.0, "log_dir": "logs", "max_speed_mm_s": 88.0, "min_travel_mm": 0.25, "offset_x_mm": 0.0, "offset_y_mm": 0.0, "origin": "bottom-left", "pace_lead_ms": 15, "page_h_mm": 297.0, "page_w_mm": 420.0, "pen_down_delay_ms": 0, "pen_down_pct": 65, "pen_mode": "z", "pen_up_delay_ms": 0, "pen_up_pct": 30, "port": null, "reconnect_s": 20, "recover_attempts": 3, "return_home": true, "servo_down_speed": 150, "servo_max": 28000, "servo_min": 7500, "servo_up_speed": 150, "slice_ms": 30, "steps_per_mm": 100.0, "stuck_wait_s": 3, "travel_speed_mm_s": 60.0, "z_down_max": 0.0}
+    0.035 LOG Debug log: C:\Users\myloh\Documents\DrawbotSender_v3\DrawbotSender\logs\run-20261221-143627.log
+    0.068 >> v
+    2.638 TIMEOUT on v: nothing for 2570 ms (in_waiting=0)
+    2.640 >> v
+    5.152 TIMEOUT on v: nothing for 2512 ms (in_waiting=0)
+    5.168 LOG STOPPED: unexpected error: No EiBotBoard answered (no reply to 'v'). Use --port COMx.
+    5.181 Traceback (most recent call last):
+  File "C:\Users\myloh\Documents\DrawbotSender_v3\DrawbotSender\runner.py", line 258, in run
+    self.start()
+    ~~~~~~~~~~^^
+  File "C:\Users\myloh\Documents\DrawbotSender_v3\DrawbotSender\runner.py", line 92, in start
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\myloh\Documents\DrawbotSender_v3\DrawbotSender\runner.py", line 64, in connect
+    v = self.board.open()
+  File "C:\Users\myloh\Documents\DrawbotSender_v3\DrawbotSender\ebb.py", line 60, in open
+    raise EBBError("No EiBotBoard answered (%s). Use --port COMx." % (last or "no reply"))
+ebb.EBBError: No EiBotBoard answered (no reply to 'v'). Use --port COMx.
+
+    5.181 LOG cleanup: not connected
+    5.181 PLAN pen-down paths=10 steps_per_mm=100.0
+    5.181 SUMMARY commands=2 timeouts=2 late_replies=0 recoveries={}

@@ -49,13 +49,39 @@ class Job:
         s.append('</svg>')
         open(path, "w").write("\n".join(s))
 
+def order_paths(paths, start):
+    """Greedy nearest-neighbour order: start from the pen's position and always go to the
+    closest path, entering it from whichever end is nearer."""
+    left, here, out = list(paths), start, []
+    while left:
+        best_i, best_d, best_rev = 0, None, False
+        for i, p in enumerate(left):
+            ds, de = math.dist(here, p[0]), math.dist(here, p[-1])
+            d = min(ds, de)
+            if best_d is None or d < best_d:
+                best_i, best_d, best_rev = i, d, de < ds
+        p = left.pop(best_i)
+        if best_rev: p = p[::-1]
+        out.append(p); here = p[-1]
+    return out
+
 def build(text, cfg):
     events, warnings, mode = parse(text, cfg["pen_mode"], cfg["z_down_max"], cfg["arc_tolerance_mm"])
     H = cfg["page_h_mm"]
+    rot = bool(cfg.get("rotate_90"))
+    def turn(x, y):                               # 90-degree turn: Fusion's portrait sheet -> landscape
+        return (y, H - x) if rot else (x, y)
+    ytop = max([turn(e[1], e[2])[1] for e in events if e[0] == 'xy'] or [0.0])
     def tf(x, y):
+        x, y = turn(x, y)
         mx = x + cfg["offset_x_mm"]
-        my = (H - y if cfg["origin"] == "bottom-left" else y) + cfg["offset_y_mm"]
-        return (mx, my)
+        if cfg["origin"] == "drawing-top-left":   # drawing's top-left corner sits on the home corner
+            my = ytop - y
+        elif cfg["origin"] == "bottom-left":
+            my = H - y
+        else:
+            my = y
+        return (mx, my + cfg["offset_y_mm"])
     paths, pos, cur, down = [], tf(0, 0), None, False
     for e in events:
         if e[0] == 'xy':
@@ -68,6 +94,7 @@ def build(text, cfg):
                 cur = None
             down = e[1]
         # dwell: ignored for plotting
+    paths = order_paths(paths, (0.0, 0.0))          # start at the drawing nearest the home corner
     ops, here = [], (0.0, 0.0)
     for p in paths:
         d = math.hypot(p[0][0] - here[0], p[0][1] - here[1])

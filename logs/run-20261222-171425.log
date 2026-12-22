@@ -1,0 +1,97 @@
+    0.031 START 2026-12-22 17:14:25 | python 3.15.3 | Windows-11-10.0.26300-SP0
+    0.031 pyserial 3.5
+    0.031 CONFIG {"accel_draw_mm_s2": 100.0, "accel_travel_mm_s2": 100.0, "arc_tolerance_mm": 0.02, "button_poll_s": 0.5, "corner_deviation_mm": 0.05, "debug_log": true, "draw_speed_mm_s": 20.0, "log_dir": "logs", "max_speed_mm_s": 88.0, "min_travel_mm": 0.25, "offset_x_mm": 0.0, "offset_y_mm": 0.0, "origin": "bottom-left", "pace_lead_ms": 15, "page_h_mm": 500.0, "page_w_mm": 380.0, "pen_down_delay_ms": 0, "pen_down_pct": 65, "pen_mode": "z", "pen_up_delay_ms": 0, "pen_up_pct": 30, "port": null, "reconnect_s": 20, "recover_attempts": 3, "return_home": true, "rotate_90": false, "servo_down_speed": 150, "servo_max": 28000, "servo_min": 7500, "servo_up_speed": 150, "slice_ms": 30, "steps_per_mm": 100.0, "stuck_wait_s": 3, "travel_speed_mm_s": 60.0, "z_down_max": 0.0}
+    0.032 LOG Debug log: C:\Users\myloh\Documents\DrawbotSender_v3\DrawbotSender\logs\run-20261222-171425.log
+    0.062 >> v
+    0.064 << b'EBBv13_and_above EB Firmware Version 2.8.1\r\n' (2.2 ms)
+    0.089 OPEN COM7 -> EBBv13_and_above EB Firmware Version 2.8.1
+    0.089 LOG Connected: EBBv13_and_above EB Firmware Version 2.8.1 on COM7
+    0.089 >> EM,1,1
+    0.090 << b'OK\r\n' (0.9 ms)
+    0.090 >> CS
+    0.091 << b'OK\r\n' (0.8 ms)
+    0.091 >> QS
+    0.092 << b'0,0\n' (1.2 ms)
+    0.092 << b'\rOK\r\n' (trailing)
+    0.092 >> SC,4,13650
+    0.093 << b'OK\r\n' (0.9 ms)
+    0.093 >> SC,5,20825
+    0.094 << b'OK\r\n' (0.8 ms)
+    0.094 >> SC,11,750
+    0.095 << b'OK\r\n' (0.9 ms)
+    0.095 >> SC,12,750
+    0.096 << b'OK\r\n' (1.0 ms)
+    0.096 >> SP,1,233
+    0.097 << b'OK\r\n' (0.9 ms)
+    0.330 >> QB
+    0.331 << b'0\r\n' (1.2 ms)
+    0.331 << b'OK\r\n' (trailing)
+    0.331 >> SM,30,6,1
+    0.334 << b'OK\r\n' (2.6 ms)
+    0.347 >> SM,30,19,2
+    0.349 << b'OK\r\n' (2.5 ms)
+    0.377 >> SM,30,32,4
+    0.379 << b'OK\r\n' (2.5 ms)
+    0.407 >> SM,30,44,5
+    0.409 << b'OK\r\n' (2.6 ms)
+    0.437 >> SM,30,57,7
+    0.439 << b'OK\r\n' (2.7 ms)
+    0.467 >> SM,30,69,8
+    0.469 << b'OK\r\n' (2.4 ms)
+    0.497 >> SM,30,82,10
+    0.499 << b'OK\r\n' (2.5 ms)
+    0.527 >> SM,30,95,11
+    0.529 << b'OK\r\n' (2.5 ms)
+    0.557 >> SM,30,107,13
+    0.559 << b'OK\r\n' (2.6 ms)
+    0.587 >> SM,30,120,15
+    0.589 << b'OK\r\n' (2.6 ms)
+    0.617 >> SM,30,133,15
+    0.619 << b'OK\r\n' (2.6 ms)
+    0.647 >> SM,30,145,18
+    0.649 << b'OK\r\n' (2.8 ms)
+    0.677 >> SM,30,157,19
+    0.680 << b'OK\r\n' (3.0 ms)
+    0.707 >> SM,30,171,20
+    0.709 << b'OK\r\n' (2.6 ms)
+    0.737 >> SM,30,183,22
+    0.739 << b'OK\r\n' (2.6 ms)
+    0.767 >> SM,30,195,23
+    0.769 << b'OK\r\n' (2.8 ms)
+    0.797 >> SM,30,209,25
+    0.799 << b'OK\r\n' (2.9 ms)
+    0.827 >> SM,30,220,27
+    0.830 << b'OK\r\n' (3.0 ms)
+    0.830 >> QB
+    0.831 << b'0\r\n' (1.2 ms)
+    0.832 << b'OK\r\n' (trailing)
+    0.857 >> SM,30,234,28
+    0.859 << b'OK\r\n' (2.9 ms)
+    0.887 >> SM,30,246,29
+    0.889 << b'OK\r\n' (2.7 ms)
+    0.917 >> SM,30,253,30
+    0.919 << b'OK\r\n' (2.7 ms)
+    0.947 >> SM,30,252,31
+    0.949 << b'OK\r\n' (2.6 ms)
+    0.977 >> SM,30,253,30
+    0.979 << b'OK\r\n' (2.6 ms)
+    1.007 >> SM,29,252,30
+    1.010 << b'OK\r\n' (3.3 ms)
+    1.036 >> SM,30,253,30
+    1.038 << b'OK\r\n' (2.8 ms)
+    1.066 >> SM,30,252,31
+    1.068 << b'OK\r\n' (2.7 ms)
+    1.096 >> SM,30,253,30
+    1.098 << b'OK\r\n' (2.9 ms)
+    1.126 >> SM,30,253,30
+    1.129 << b'OK\r\n' (3.2 ms)
+    1.156 >> SM,30,252,30
+    1.159 << b'OK\r\n' (3.1 ms)
+    1.186 >> SM,30,253,31
+    1.188 << b'OK\r\n' (2.9 ms)
+    1.190 LOG Stopped.
+    1.231 >> EM,0,0
+    1.232 << b'OK\r\n' (1.4 ms)
+    1.233 PLAN pen-down paths=1 steps_per_mm=100.0
+    1.233 SUMMARY commands=42 timeouts=0 late_replies=0 recoveries={}
+    1.233 SUMMARY move round-trip ms: mean=2.8 median=2.7 p95=3.2 max=3.3 n=30
